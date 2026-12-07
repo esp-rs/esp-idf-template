@@ -45,7 +45,7 @@ The command will display a few prompts:
 - `Which MCU to target?`: SoC model, e.g. `esp32`, `esp32s2`, `esp32c3` etc.
 - `Configure advanced template options?`: If `false`, skips the rest of the prompts and uses their default value. If `true`, you will be prompted with:
   - `ESP-IDF Version`: ESP-IDF branch/tag to use. Possible choices:
-    - [`v6.1`](https://github.com/espressif/esp-idf/releases/tag/v6.1): Stable
+    - [`v6.1.1`](https://github.com/espressif/esp-idf/releases/tag/v6.1.1): Stable
     - [`v6.0.3`](https://github.com/espressif/esp-idf/releases/tag/v6.0.3): Stable
     - [`v5.5.5`](https://github.com/espressif/esp-idf/releases/tag/v5.5.5): Stable
     - [`v5.4.4`](https://github.com/espressif/esp-idf/releases/tag/v5.4.4): Stable
@@ -92,6 +92,7 @@ espflash flash target/<mcu-target>/debug/<your-project-name>
 | ESP32-C6 | `riscv32imac-esp-espidf`  |
 | ESP32-H2 | `riscv32imac-esp-espidf`  |
 | ESP32-P4 | `riscv32imafc-esp-espidf` |
+| ESP32-S31 | `riscv32imafc-esp-espidf` |
 
 - `espflash` will print a list of the recognized USB ports for you to select
 the desired port, if it detectes multiple boards.

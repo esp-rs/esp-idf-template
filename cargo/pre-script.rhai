@@ -74,21 +74,22 @@ for key in target_properties.keys() {
 let advanced = variable::get("advanced");
 if !advanced {
     // The default of the `espidfver` placeholder in `cargo-generate.toml`
-    // The ESP32-S31 needs ESP-IDF v6.1 or later
-    variable::set("espidfver", if target == "esp32s31" { "v6.1" } else { "v5.5.5" });
+    // The ESP32-S31 needs ESP-IDF v6.1.1 or later
+    variable::set("espidfver", if target == "esp32s31" { "v6.1.1" } else { "v5.5.5" });
     variable::set("git", "false");
     variable::set("installdir", "workspace");
     variable::set("devcontainer", false);
     variable::set("wokwi", false);
 }
 
-// The ESP32-S31 needs ESP-IDF v6.1 or later
+// The ESP32-S31 needs ESP-IDF v6.1.1 or later
 let espidfver = variable::get("espidfver");
 if target == "esp32s31" && espidfver != "master" {
     let v = espidfver.sub_string(1).split(".");    // "v6.0.3" -> ["6", "0", "3"]
     let major = parse_int(v[0]);
     let minor = parse_int(v[1]);
-    if major < 6 || (major == 6 && minor < 1) {
-        abort("The ESP32-S31 needs ESP-IDF v6.1 or later, not " + espidfver);
+    let patch = if v.len() > 2 { parse_int(v[2]) } else { 0 };    // "v6.1" has no patch number
+    if major < 6 || (major == 6 && (minor < 1 || (minor == 1 && patch < 1))) {
+        abort("The ESP32-S31 needs ESP-IDF v6.1.1 or later, not " + espidfver);
     }
 }

@@ -42,7 +42,7 @@ jobs:
       matrix:
         target: ["esp32", "esp32c3", "esp32c2", "esp32c5", "esp32c6", "esp32c61", "esp32h2", "esp32p4", "esp32s2", "esp32s3", "esp32s31"]
         esp-idf:
-          - version: v6.1
+          - version: v6.1.1
           - version: v6.0.3
           - version: v5.5.5
           - version: v5.4.4
@@ -58,7 +58,7 @@ jobs:
             esp-idf: { version: v5.4.4 }
           - target: esp32c61
             esp-idf: { version: v5.3.6 }
-          # esp32s31 only builds with ESP-IDF v6.1+
+          # esp32s31 only builds with ESP-IDF v6.1.1+
           - target: esp32s31
             esp-idf: { version: v6.0.3 }
           - target: esp32s31
