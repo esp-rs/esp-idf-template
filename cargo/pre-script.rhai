@@ -70,7 +70,7 @@ let advanced = variable::get("advanced");
 if !advanced {
     // The default of the `espidfver` placeholder in `cargo-generate.toml`
     variable::set("espidfver", "v5.5.5");
-    variable::set("git", "false");
+    variable::set("git", false);
     variable::set("installdir", "workspace");
     variable::set("devcontainer", false);
     variable::set("wokwi", false);

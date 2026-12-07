@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update the template to ESP-IDF V5.3 (latest stable)
 
 ### Fixed
+- Without the advanced options, use the released `esp-idf-*` crates rather than their git versions (the `git` variable was set to the string `"false"`, which Liquid treats as true)
 - Pass `--cfg espidf_picolibc` with picolibc (the default since ESP-IDF v6.0), which `esp-idf-sys` 0.39 requires
 - Without the advanced options, use ESP-IDF v5.5.5 (as with them), rather than v5.5.3
 - cmake template: add `lwip` to the ESP-IDF components of the Rust component, as `esp-idf-svc` 0.54 does not build without it
