@@ -24,7 +24,7 @@ idf_component_register(
 if(CONFIG_IDF_TARGET_ARCH_RISCV)
     if (CONFIG_IDF_TARGET_ESP32C2 OR CONFIG_IDF_TARGET_ESP32C3)
         set(RUST_TARGET "riscv32imc-esp-espidf")
-    elseif (CONFIG_IDF_TARGET_ESP32P4)
+    elseif (CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TARGET_ESP32S31)
         set(RUST_TARGET "riscv32imafc-esp-espidf")
     else()
         set(RUST_TARGET "riscv32imac-esp-espidf")

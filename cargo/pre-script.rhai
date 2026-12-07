@@ -58,6 +58,11 @@ let targets = #{
         gcc_target: "xtensa-esp32s3-elf",
         wokwi_board: "board-esp32-s3-devkitc-1",
     },
+    esp32s31: #{
+        arch: "riscv",
+        rust_target: "riscv32imafc-esp-espidf",
+        gcc_target: "riscv32-esp-elf",
+    },
 };
 
 let target = variable::get("mcu");
@@ -69,9 +74,21 @@ for key in target_properties.keys() {
 let advanced = variable::get("advanced");
 if !advanced {
     // The default of the `espidfver` placeholder in `cargo-generate.toml`
-    variable::set("espidfver", "v5.5.5");
+    // The ESP32-S31 needs ESP-IDF v6.1 or later
+    variable::set("espidfver", if target == "esp32s31" { "v6.1" } else { "v5.5.5" });
     variable::set("git", "false");
     variable::set("installdir", "workspace");
     variable::set("devcontainer", false);
     variable::set("wokwi", false);
+}
+
+// The ESP32-S31 needs ESP-IDF v6.1 or later
+let espidfver = variable::get("espidfver");
+if target == "esp32s31" && espidfver != "master" {
+    let v = espidfver.sub_string(1).split(".");    // "v6.0.3" -> ["6", "0", "3"]
+    let major = parse_int(v[0]);
+    let minor = parse_int(v[1]);
+    if major < 6 || (major == 6 && minor < 1) {
+        abort("The ESP32-S31 needs ESP-IDF v6.1 or later, not " + espidfver);
+    }
 }

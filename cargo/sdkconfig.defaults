@@ -10,3 +10,10 @@ CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=4096
 # that allocate large stack variables; or better yet - use 
 # `std::thread::Builder::new().stack_size(XXX)` for spawning
 CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
+
+{% if mcu == "esp32s31" -%}
+# On the ESP32-S31, ESP-IDF picks the MMU page size from the flash size. Below
+# 4 MB, it chooses 32 KB pages, which espflash does not accept, so the image
+# won't flash.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+{% endif -%}
