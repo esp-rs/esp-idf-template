@@ -62,8 +62,16 @@ let targets = #{
         arch: "riscv",
         rust_target: "riscv32imafc-esp-espidf",
         gcc_target: "riscv32-esp-elf",
+        wokwi_board: "board-esp32-s31-function-coreboard-1",
+        // This board names its console UART pins TX0/RX0
+        wokwi_tx: "TX0",
+        wokwi_rx: "RX0",
     },
 };
+
+// The console UART pins of most Wokwi boards; a target can override them
+variable::set("wokwi_tx", "TX");
+variable::set("wokwi_rx", "RX");
 
 let target = variable::get("mcu");
 let target_properties = targets.get(target);

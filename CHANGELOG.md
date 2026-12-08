@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking
 
 ### Added
-- Add the ESP32-S31 (needs ESP-IDF v6.1.1 or later)
+- Add the ESP32-S31 (needs ESP-IDF v6.1.1 or later), with the Wokwi ESP32-S31-Function-CoreBoard-1 (beta) for simulation
 - Update the list of supported ESP-IDF versions (6.1 to 6.1.1)
 - Update the template to the latest-released `esp-idf-svc` (0.54)
 - Update the list of supported ESP-IDF versions (add 6.0.x and 6.1, bump 5.x patch levels)
