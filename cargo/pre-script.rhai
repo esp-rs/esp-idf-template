@@ -58,9 +58,28 @@ let targets = #{
         gcc_target: "xtensa-esp32s3-elf",
         wokwi_board: "board-esp32-s3-devkitc-1",
     },
+    esp32s31: #{
+        arch: "riscv",
+        rust_target: "riscv32imafc-esp-espidf",
+        gcc_target: "riscv32-esp-elf",
+        wokwi_board: "board-esp32-s31-function-coreboard-1",
+        // This board names its console UART pins TX0/RX0
+        wokwi_tx: "TX0",
+        wokwi_rx: "RX0",
+        // espup does not know the ESP32-S31 yet. It installs the same toolchain
+        // for every RISC-V chip, so the ESP32-P4 target is enough. Remove this
+        // line once espup supports the ESP32-S31
+        espup_target: "esp32p4",
+    },
 };
 
+// The console UART pins of most Wokwi boards; a target can override them
+variable::set("wokwi_tx", "TX");
+variable::set("wokwi_rx", "RX");
+
 let target = variable::get("mcu");
+// espup uses the MCU's name unless its `targets` entry sets `espup_target`
+variable::set("espup_target", target);
 let target_properties = targets.get(target);
 for key in target_properties.keys() {
     variable::set(key, target_properties.get(key));
@@ -69,9 +88,22 @@ for key in target_properties.keys() {
 let advanced = variable::get("advanced");
 if !advanced {
     // The default of the `espidfver` placeholder in `cargo-generate.toml`
-    variable::set("espidfver", "v5.5.5");
+    // The ESP32-S31 needs ESP-IDF v6.1.1 or later
+    variable::set("espidfver", if target == "esp32s31" { "v6.1.1" } else { "v5.5.5" });
     variable::set("git", "false");
     variable::set("installdir", "workspace");
     variable::set("devcontainer", false);
     variable::set("wokwi", false);
+}
+
+// The ESP32-S31 needs ESP-IDF v6.1.1 or later
+let espidfver = variable::get("espidfver");
+if target == "esp32s31" && espidfver != "master" {
+    let v = espidfver.sub_string(1).split(".");    // "v6.0.3" -> ["6", "0", "3"]
+    let major = parse_int(v[0]);
+    let minor = parse_int(v[1]);
+    let patch = if v.len() > 2 { parse_int(v[2]) } else { 0 };    // "v6.1" has no patch number
+    if major < 6 || (major == 6 && (minor < 1 || (minor == 1 && patch < 1))) {
+        abort("The ESP32-S31 needs ESP-IDF v6.1.1 or later, not " + espidfver);
+    }
 }

@@ -59,11 +59,19 @@ jobs:
             toolchain: "nightly"
           - mcu: "esp32h2"
             toolchain: "nightly"
+          - mcu: "esp32s31"
+            toolchain: "nightly"
         esp-idf:
-          - version: v6.1
+          - version: v6.1.1
           - version: v6.0.3
           - version: v5.5.5 # Can't test with earlier versions until we componentize the drivers
           # - version: master
+        exclude:
+          # esp32s31 only builds with ESP-IDF v6.1.1+
+          - target: { mcu: "esp32s31", toolchain: "nightly" }
+            esp-idf: { version: v6.0.3 }
+          - target: { mcu: "esp32s31", toolchain: "nightly" }
+            esp-idf: { version: v5.5.5 }
     steps:
       - name: Setup | Rust (RISC-V)
         if: matrix.target.mcu != 'esp32' && matrix.target.mcu != 'esp32s2' && matrix.target.mcu != 'esp32s3'
