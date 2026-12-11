@@ -14,6 +14,7 @@ CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
 
 # On the ESP32-S31, ESP-IDF picks the MMU page size from the flash size. Below
 # 4 MB, it chooses 32 KB pages, which espflash does not accept, so the image
-# won't flash.
+# won't flash. Remove this setting once espflash accepts 32 KB pages
+# (esp-rs/espflash#1160)
 CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
 {%- endif %}
