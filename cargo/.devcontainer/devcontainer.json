@@ -7,7 +7,7 @@
     "args": {
       "CONTAINER_USER": "esp",
       "CONTAINER_GROUP": "esp",
-      "ESP_BOARD": "{{ mcu }}"
+      "ESP_BOARD": "{{ espup_target }}"
     }
   },
   // https://github.com/serialport/serialport-rs/issues/153

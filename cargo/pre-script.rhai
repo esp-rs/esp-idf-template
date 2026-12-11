@@ -66,6 +66,10 @@ let targets = #{
         // This board names its console UART pins TX0/RX0
         wokwi_tx: "TX0",
         wokwi_rx: "RX0",
+        // espup does not know the ESP32-S31 yet. It installs the same toolchain
+        // for every RISC-V chip, so the ESP32-P4 target is enough. Remove this
+        // line once espup supports the ESP32-S31
+        espup_target: "esp32p4",
     },
 };
 
@@ -74,6 +78,8 @@ variable::set("wokwi_tx", "TX");
 variable::set("wokwi_rx", "RX");
 
 let target = variable::get("mcu");
+// espup uses the MCU's name unless its `targets` entry sets `espup_target`
+variable::set("espup_target", target);
 let target_properties = targets.get(target);
 for key in target_properties.keys() {
     variable::set(key, target_properties.get(key));
