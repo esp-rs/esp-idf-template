@@ -90,7 +90,7 @@ if !advanced {
     // The default of the `espidfver` placeholder in `cargo-generate.toml`
     // The ESP32-S31 needs ESP-IDF v6.1.1 or later
     variable::set("espidfver", if target == "esp32s31" { "v6.1.1" } else { "v5.5.5" });
-    variable::set("git", "false");
+    variable::set("git", false);
     variable::set("installdir", "workspace");
     variable::set("devcontainer", false);
     variable::set("wokwi", false);

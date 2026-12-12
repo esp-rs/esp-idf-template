@@ -121,6 +121,11 @@ jobs:
           path: /home/runner/work/esp-idf-template/esp-idf-template/github-esp-idf-template
       - name: Generate
         run: cargo generate --path /home/runner/work/esp-idf-template/esp-idf-template/github-esp-idf-template cargo --name ${{ matrix.target }} --vcs none --silent -d mcu=${{ matrix.target }} -d advanced=true -d espidfver=${{ matrix.esp-idf.version }} -d devcontainer=false -d wokwi=false -d ci=false
+      # Without the advanced options, the project must use the released esp-idf-* crates
+      - name: Generate | Without the advanced options
+        run: |
+            cargo generate --path /home/runner/work/esp-idf-template/esp-idf-template/github-esp-idf-template cargo --name ${{ matrix.target }}-default --vcs none --silent -d mcu=${{ matrix.target }} -d advanced=false
+            ! grep -F '[patch.crates-io]' ${{ matrix.target }}-default/Cargo.toml
       - name: Build | Fmt Check
         run: cd ${{ matrix.target }}; cargo fmt -- --check
       - name: Build | Clippy
