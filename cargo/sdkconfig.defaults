@@ -1,6 +1,7 @@
 # Rust often needs a bit of an extra main task stack size compared to C (the default is 3K)
 # You might have to increase this further if you allocate large stack variables in the main task
-CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# 16K: 8K overflows just by connecting WiFi (esp-rs/esp-idf-template#299)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
 
 # Increase a bit these stack sizes as they are also a bit too small by default
 CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
